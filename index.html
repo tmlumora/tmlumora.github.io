@@ -1,26 +1,431 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TM Lumora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="TM Lumora is an independent game studio. Our first game, Don't Trust the Game, is a first-person psychological horror game for Android, coming soon on Google Play.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TM Lumora">
+<meta property="og:title" content="Don't Trust the Game | TM Lumora">
+<meta property="og:description" content="A first-person psychological horror game for Android. Coming soon on Google Play.">
+<meta property="og:url" content="https://tmlumora.github.io/">
+<meta property="og:image" content="https://tmlumora.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Just+Another+Hand&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;600;800&display=swap">
 <style>
-body{margin:0;background:#0b0b0d;color:#e8e8e8;font-family:Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
-main{padding:24px;max-width:560px}
-h1{font-size:40px;letter-spacing:6px;margin:0 0 8px}
-h2{color:#c0392b;font-size:20px;letter-spacing:3px;margin:24px 0 8px}
-a{color:#e8e8e8}
-p{color:#aaa;line-height:1.6}
+/* Layout: one dark column, the facility (cold, sterile, CCTV) meets the myth (burnt parchment); hero = title + CCTV-framed poster */
+:root{
+  --ink:#07080a;        /* page ground */
+  --panel:#0e1115;      /* raised surfaces */
+  --line:#232830;       /* hairlines */
+  --bone:#ebe6dc;       /* main text */
+  --mute:#9298a1;       /* secondary text */
+  --blood:#c8161d;      /* warning red, from the poster title */
+  --signal:#a9d6ff;     /* cold facility light */
+  --parch:#d8c29a;      /* myth parchment */
+  --f-display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-ar:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 1rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+html[lang="ar"] body{font-family:var(--f-ar)}
+html[lang="ar"] .mono,html[lang="ar"] .eyebrow{font-family:var(--f-ar);letter-spacing:0}
+
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:500 .75rem/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--signal)}
+h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:0;text-wrap:balance}
+html[lang="ar"] h2{font-family:var(--f-ar);font-weight:800;line-height:1.3;text-transform:none}
+section{padding-block:clamp(64px,10vw,120px)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,8,10,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{font:700 1.05rem/1 var(--f-display);letter-spacing:.32em;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font:500 .8rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nav ul a:hover{color:var(--bone)}
+html[lang="ar"] .nav ul{margin:0 auto 0 0}
+html[lang="ar"] .nav ul a{font-family:var(--f-ar);letter-spacing:0;font-size:.9rem}
+.lang{flex:none;background:none;border:1px solid var(--line);color:var(--bone);border-radius:2px;padding:7px 12px;font:600 .85rem/1 var(--f-ar);cursor:pointer}
+.lang:hover{border-color:var(--mute)}
+html[lang="ar"] .lang{font-family:var(--f-body)}
+@media (max-width:760px){.nav ul{display:none}.lang{margin-inline-start:auto}}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,110px);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--blood),transparent);opacity:.6}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero-copy{min-width:0;display:flex;flex-direction:column;gap:22px}
+/* game logo + the exact main-menu glitch from the game (jitter .12s steps(2), red/cyan split, ~1.1 s, every 14-22 s) */
+.title{margin:0;position:relative;width:100%;max-width:600px;container-type:inline-size}
+.title img{width:100%;height:auto;filter:contrast(1.25) brightness(1.1)}
+.title.glitch img{animation:lg .12s steps(2) infinite}
+@keyframes lg{0%{transform:translate(6px,-2px);filter:contrast(1.25) brightness(1.1) drop-shadow(8px 0 0 rgba(255,0,0,.7))}100%{transform:translate(-5px,2px);filter:contrast(1.25) brightness(1.1) drop-shadow(-8px 0 0 rgba(0,200,255,.5))}}
+.title .mask{position:absolute;left:3%;top:50%;width:95%;height:50%;background:var(--ink)}
+.title .word{position:absolute;left:13%;top:47%;font:400 3.6rem/1 "Just Another Hand","Comic Sans MS",cursive;color:#d01414;transform:rotate(-3deg);text-shadow:0 0 18px rgba(255,0,0,.5);white-space:nowrap}
+.title .word{font-size:20cqw}
+.tagline{font:400 clamp(1.05rem,2.2vw,1.3rem)/1.4 var(--f-mono);color:var(--bone);margin:0}
+.tagline::before{content:"> ";color:var(--blood)}
+html[lang="ar"] .tagline{font-family:var(--f-ar)}
+html[lang="ar"] .tagline::before{content:"< "}
+.lead{color:var(--mute);max-width:46ch;margin:0;font-size:1.05rem}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:2px;text-decoration:none;font:600 .95rem/1.2 var(--f-body);border:1px solid var(--line);color:var(--bone);background:transparent;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--mute)}
+.btn-play{background:var(--bone);color:var(--ink);border-color:var(--bone);cursor:default}
+.btn-play small{display:block;font:500 .66rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+html[lang="ar"] .btn-play small{font-family:var(--f-ar);letter-spacing:0;font-size:.75rem}
+.btn-play svg{flex:none}
+.btn-play:hover{border-color:var(--bone)}
+
+/* CCTV monitor around the poster */
+.monitor{position:relative;min-width:0;max-width:440px;justify-self:end;width:100%;border:1px solid var(--line);background:var(--panel);padding:10px}
+.monitor .screen{position:relative;overflow:hidden;aspect-ratio:2/3;max-width:100%}
+.monitor img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
+.monitor .screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none;mix-blend-mode:multiply}
+.osd{display:flex;justify-content:space-between;gap:12px;font:500 .7rem/1 var(--f-mono);letter-spacing:.14em;color:var(--mute);padding:10px 2px 2px;font-variant-numeric:tabular-nums}
+.rec{color:var(--bone)}
+.rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blood);margin-inline-end:7px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.monitor{justify-self:center;max-width:380px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.about-text{display:flex;flex-direction:column;gap:18px;min-width:0}
+.about-text p{margin:0;color:var(--mute);max-width:62ch;font-size:1.05rem}
+.about-text p strong{color:var(--bone);font-weight:500}
+.terminal{border:1px solid var(--line);background:var(--panel);font:400 .92rem/1.9 var(--f-mono);padding:22px 24px;color:var(--mute);min-width:0}
+.terminal .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-block:4px}
+.terminal .row:last-child{border:0}
+.terminal b{color:var(--bone);font-weight:500;text-align:end}
+.terminal .warn b{color:var(--blood)}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--bone);vertical-align:-2px;animation:blink 1s infinite steps(1)}
+html[lang="ar"] .terminal{font-family:var(--f-ar)}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* gods */
+.gods{background:linear-gradient(180deg,var(--ink),#0d0b08 30%,#0d0b08 70%,var(--ink))}
+.gods .head{display:flex;flex-direction:column;gap:14px;max-width:640px;margin-bottom:44px}
+.gods .head .eyebrow{color:var(--parch)}
+.gods .head p{margin:0;color:var(--mute)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.god{display:flex;flex-direction:column;gap:14px;min-width:0}
+.god figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #2b2418;background:#1a150e;max-width:100%}
+.god img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) brightness(.78) contrast(1.12);transition:filter .5s,transform .8s}
+.god:hover img{filter:sepia(.05) brightness(.95) contrast(1.1);transform:scale(1.03)}
+.god figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,11,8,.85))}
+.rune{position:absolute;z-index:1;bottom:10px;inset-inline-end:12px;font:400 1.9rem/1 serif;color:var(--parch);opacity:.85}
+.god h3{margin:0;font:700 1.5rem/1 var(--f-display);letter-spacing:.08em;color:var(--parch)}
+.god .role{font:500 .7rem/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.god p{margin:0;color:var(--bone);opacity:.85;font-size:.95rem}
+html[lang="ar"] .god h3{font-family:var(--f-ar);font-weight:800;letter-spacing:0}
+html[lang="ar"] .god .role{font-family:var(--f-ar);letter-spacing:0;font-size:.85rem}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.god p{font-size:.88rem}.god h3{font-size:1.25rem}}
+
+/* features */
+.feat-list{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.feat-list li{padding:26px 22px 8px 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+html[lang="ar"] .feat-list li{padding:26px 0 8px 22px}
+.feat-list .num{font:700 2.6rem/1 var(--f-display);color:var(--blood)}
+.feat-list h3{margin:0;font:600 1.05rem/1.3 var(--f-body)}
+html[lang="ar"] .feat-list h3{font-family:var(--f-ar)}
+.feat-list p{margin:0;color:var(--mute);font-size:.95rem}
+@media (max-width:900px){.feat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}}
+@media (max-width:520px){.feat-list{grid-template-columns:1fr}}
+
+/* screens */
+.screens .top{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);color:var(--bone);border-radius:2px;cursor:pointer;font:500 1.1rem/1 var(--f-mono)}
+.arrows button:hover{border-color:var(--mute)}
+html[lang="ar"] .arrows{flex-direction:row-reverse}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px;min-width:0}
+.track figure{flex:0 0 min(78%,720px);scroll-snap-align:start;margin:0;border:1px solid var(--line);background:var(--panel);padding:8px;min-width:0}
+.track img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.track figcaption{font:500 .7rem/1 var(--f-mono);letter-spacing:.14em;color:var(--mute);padding:10px 2px 2px;text-transform:uppercase}
+
+/* final call */
+.door{text-align:center;position:relative}
+.door .wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.door .slit{width:2px;height:90px;background:linear-gradient(180deg,transparent,var(--bone));box-shadow:0 0 30px 6px rgba(235,230,220,.35)}
+.door p{margin:0;color:var(--mute)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:44px 36px;color:var(--mute);font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer .col{display:flex;flex-direction:column;gap:8px;min-width:0}
+footer h4{margin:0 0 4px;font:500 .72rem/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bone)}
+html[lang="ar"] footer h4{font-family:var(--f-ar);letter-spacing:0;font-size:.85rem}
+footer a{color:var(--bone);text-underline-offset:3px;overflow-wrap:anywhere}
+footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:.8rem}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">TM LUMORA</a>
+    <ul>
+      <li><a href="#game" data-i18n="nav_game">The Game</a></li>
+      <li><a href="#gods" data-i18n="nav_gods">The Gods</a></li>
+      <li><a href="#screens" data-i18n="nav_screens">Screens</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="hero_eyebrow">TM Lumora presents · Sample 0918 · Session 27</div>
+      <h1 class="title" id="logo">
+        <img src="assets/logo.webp" width="900" height="416" alt="Don't Trust the Game" fetchpriority="high">
+        <span class="mask" id="logoMask" hidden></span>
+        <span class="word" id="logoWord" aria-hidden="true" hidden>THE SITE</span>
+      </h1>
+      <p class="tagline" data-i18n="hero_tag">You agreed to this.</p>
+      <p class="lead" data-i18n="hero_lead">A first-person psychological horror game for Android. Thirty stages, one calm voice in your ear, and no good reason to believe it.</p>
+      <div class="ctas">
+        <span class="btn btn-play" role="note">
+          <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.5 20 12 2 22.5Z" fill="#07080a"/></svg>
+          <span><small data-i18n="cta_small">Coming soon on</small><span>Google Play</span></span>
+        </span>
+        <a class="btn" href="#gods" data-i18n="cta_gods">Meet the gods</a>
+      </div>
+    </div>
+    <div class="monitor" aria-label="Game poster">
+      <div class="screen"><img src="assets/poster.webp" width="820" height="1230" alt="Don't Trust the Game poster: a woman seen from behind facing an open, lit door under a giant watching eye" fetchpriority="high"></div>
+      <div class="osd"><span class="rec"><i></i>REC</span><span>CAM 03</span><span id="clock">00:00:00</span></div>
+    </div>
+  </div>
+</header>
+
 <main>
-<h1>TM LUMORA</h1>
-<p>Independent game studio</p>
-<h2>DON'T TRUST THE GAME</h2>
-<p>A first-person psychological horror game for Android.<br>Coming soon on Google Play.</p>
-<p><a href="https://sites.google.com/view/dttg-privacy">Privacy Policy</a><br>
-Contact: <a href="mailto:TMLumora.support.app@gmail.com">TMLumora.support.app@gmail.com</a></p>
+<section class="about" id="game">
+  <div class="wrap">
+    <div class="about-text">
+      <div class="eyebrow" data-i18n="about_eyebrow">The game</div>
+      <h2 data-i18n="about_h">Wake up. Follow the voice. Find the exit.</h2>
+      <p data-i18n="about_p1">You wake in a white room with no memory of how you got there. A calm voice tells you where to walk, what to touch and which door to open. Every order sounds reasonable.</p>
+      <p data-i18n="about_p2">Your file says <strong>SAMPLE 0918</strong>. The sign on the wall says <strong>SESSION 27</strong>. The truth is somewhere between the two, and the game does not want you to find it.</p>
+    </div>
+    <div class="terminal" aria-label="Subject file">
+      <div class="row"><span data-i18n="t_subject">SUBJECT</span><b>0918</b></div>
+      <div class="row"><span data-i18n="t_session">SESSION</span><b>27</b></div>
+      <div class="row"><span data-i18n="t_stages">STAGES</span><b>30</b></div>
+      <div class="row"><span data-i18n="t_platform">PLATFORM</span><b>ANDROID</b></div>
+      <div class="row warn"><span data-i18n="t_status">NARRATOR</span><b data-i18n="t_status_v">UNRELIABLE</b></div>
+      <div class="row"><span data-i18n="t_obj">OBJECTIVE</span><b><span data-i18n="t_obj_v">FIND THE EXIT</span> <span class="cursor" aria-hidden="true"></span></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="gods" id="gods">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-i18n="gods_eyebrow">The gods</div>
+      <h2 data-i18n="gods_h">Old gods. New cages.</h2>
+      <p data-i18n="gods_p">The myths are older than the facility. The facility remembers them anyway.</p>
+    </div>
+    <div class="grid4">
+      <article class="god">
+        <figure><img src="assets/god_loki.webp" width="440" height="402" loading="lazy" alt="Engraving of Loki surrounded by floating masks"><span class="rune" aria-hidden="true">ᛚ</span></figure>
+        <div class="role" data-i18n="loki_r">The trickster</div>
+        <h3 data-i18n="loki_n">LOKI</h3>
+        <p data-i18n="loki_p">He knows every door in this place, and which ones lie.</p>
+      </article>
+      <article class="god">
+        <figure><img src="assets/god_odin.webp" width="440" height="458" loading="lazy" alt="Engraving of one-eyed Odin with two ravens and a spear"><span class="rune" aria-hidden="true">ᛟ</span></figure>
+        <div class="role" data-i18n="odin_r">The All-Father</div>
+        <h3 data-i18n="odin_n">ODIN</h3>
+        <p data-i18n="odin_p">He gave an eye for wisdom. He will give far more to keep it.</p>
+      </article>
+      <article class="god">
+        <figure><img src="assets/god_hel.webp" width="418" height="489" loading="lazy" alt="Engraving of Hel, half living and half skeleton, holding a staff"><span class="rune" aria-hidden="true">ᚺ</span></figure>
+        <div class="role" data-i18n="hel_r">From the realm of the dead</div>
+        <h3 data-i18n="hel_n">HEL</h3>
+        <p data-i18n="hel_p">Half alive, half dead. It walks the halls you thought were empty.</p>
+      </article>
+      <article class="god">
+        <figure><img src="assets/god_baldr.webp" width="440" height="445" loading="lazy" alt="Engraving of Baldr in a burst of light, arms open"><span class="rune" aria-hidden="true">ᛒ</span></figure>
+        <div class="role" data-i18n="baldr_r">The bright one</div>
+        <h3 data-i18n="baldr_n">BALDR</h3>
+        <p data-i18n="baldr_p">Some lights refuse to go out.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="f_eyebrow">Inside</div>
+    <h2 data-i18n="f_h" style="margin-top:14px">What waits for you</h2>
+    <ul class="feat-list">
+      <li><span class="num">30</span><h3 data-i18n="f1_h">Stages</h3><p data-i18n="f1_p">A long descent through rooms, wards and labs, each one stranger than the last.</p></li>
+      <li><span class="num">1ST</span><h3 data-i18n="f2_h">First-person horror</h3><p data-i18n="f2_p">No weapons to hide behind. Only your eyes, your choices and the voice.</p></li>
+      <li><span class="num">EN·AR</span><h3 data-i18n="f3_h">Fully voiced</h3><p data-i18n="f3_p">Every line is spoken. Play with English or Arabic text.</p></li>
+      <li><span class="num">FREE</span><h3 data-i18n="f4_h">Free to play</h3><p data-i18n="f4_p">Made for phones. Played in landscape with touch controls.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="top">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow" data-i18n="s_eyebrow">Screens</div>
+        <h2 data-i18n="s_h">From inside the facility</h2>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Previous screenshot" data-i18n-label="prev">&larr;</button>
+        <button type="button" id="next" aria-label="Next screenshot" data-i18n-label="next">&rarr;</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Screenshots">
+      <figure><img src="assets/shot_1.webp" width="1280" height="720" loading="lazy" alt="A long white hallway lit by cold strip lights"><figcaption>CAM 01 · HALLWAY</figcaption></figure>
+      <figure><img src="assets/shot_2.webp" width="1280" height="720" loading="lazy" alt="Two doors marked A and B around a glass chamber"><figcaption>CAM 02 · DOOR A / DOOR B</figcaption></figure>
+      <figure><img src="assets/shot_3.webp" width="1280" height="720" loading="lazy" alt="A white room with a screen reading Session 27"><figcaption>CAM 03 · SESSION 27</figcaption></figure>
+      <figure><img src="assets/shot_4.webp" width="1280" height="720" loading="lazy" alt="A dark gallery of lit frames around a glowing table"><figcaption>CAM 04 · GALLERY</figcaption></figure>
+      <figure><img src="assets/shot_5.webp" width="1280" height="720" loading="lazy" alt="A dark corridor ending at a bright doorway"><figcaption>CAM 05 · EXIT</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="door">
+  <div class="wrap">
+    <div class="slit" aria-hidden="true"></div>
+    <h2 data-i18n="door_h">The door is open. Will you walk through?</h2>
+    <p data-i18n="door_p">Launching soon on Google Play for Android phones.</p>
+    <span class="btn btn-play" role="note">
+      <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.5 20 12 2 22.5Z" fill="#07080a"/></svg>
+      <span><small data-i18n="cta_small">Coming soon on</small><span>Google Play</span></span>
+    </span>
+  </div>
+</section>
 </main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="col">
+      <span class="brand">TM LUMORA</span>
+      <span data-i18n="ft_studio">Independent game studio.</span>
+      <span class="mono" style="font-size:.75rem;letter-spacing:.14em">A TAREK MAHAENE GAME</span>
+    </div>
+    <div class="col">
+      <h4 data-i18n="ft_support">Support</h4>
+      <a href="mailto:TMLumora.support.app@gmail.com">TMLumora.support.app@gmail.com</a>
+    </div>
+    <div class="col">
+      <h4 data-i18n="ft_legal">Legal</h4>
+      <a href="https://sites.google.com/view/dttg-privacy" data-i18n="ft_privacy">Privacy Policy</a>
+    </div>
+    <div class="legal" data-i18n="ft_copy">© 2026 TM Lumora. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var AR={
+    nav_game:"اللعبة",nav_gods:"الآلهة",nav_screens:"من داخل اللعبة",nav_contact:"تواصل",
+    hero_eyebrow:"TM Lumora تقدّم · العيّنة 0918 · الجلسة 27",
+    hero_tag:"لقد وافقتِ على هذا.",
+    hero_lead:"لعبة رعب نفسي من منظور الشخص الأول لأجهزة أندرويد. ثلاثون مرحلة، وصوت هادئ في أذنك، ولا سبب واحد لتصدّقه.",
+    cta_small:"قريبًا على",cta_gods:"تعرّف على الآلهة",
+    about_eyebrow:"اللعبة",about_h:"استيقظ. اتبع الصوت. جِد المخرج.",
+    about_p1:"تستيقظ في غرفة بيضاء ولا تذكر كيف وصلت إليها. صوت هادئ يخبرك أين تمشي، وماذا تلمس، وأيّ باب تفتح. كل أمر يبدو منطقيًا.",
+    about_p2:"ملفك يقول <strong>العيّنة 0918</strong>. واللافتة على الجدار تقول <strong>الجلسة 27</strong>. الحقيقة في مكانٍ ما بينهما، واللعبة لا تريدك أن تجدها.",
+    t_subject:"العيّنة",t_session:"الجلسة",t_stages:"المراحل",t_platform:"المنصّة",t_status:"الراوي",t_status_v:"لا يُوثَق به",t_obj:"الهدف",t_obj_v:"جِد المخرج",
+    gods_eyebrow:"الآلهة",gods_h:"آلهة قديمة. أقفاص جديدة.",gods_p:"الأساطير أقدم من المنشأة، لكنّ المنشأة لم تنسَها.",
+    loki_r:"المخادع",loki_n:"لوكي",loki_p:"يعرف كل باب في هذا المكان، ويعرف أيّها يكذب.",
+    odin_r:"أبو الجميع",odin_n:"أودين",odin_p:"دفع عينه ثمنًا للحكمة، وسيدفع أكثر بكثير ليحتفظ بها.",
+    hel_r:"من عالم الموتى",hel_n:"هيل",hel_p:"نصفه حيّ ونصفه ميت. يمشي في الممرات التي ظننتها فارغة.",
+    baldr_r:"المُشرق",baldr_n:"بالدر",baldr_p:"بعض الأنوار ترفض أن تنطفئ.",
+    f_eyebrow:"في الداخل",f_h:"ما الذي ينتظرك",
+    f1_h:"مرحلة",f1_p:"رحلة طويلة نحو الأعماق عبر غرف وأجنحة ومختبرات، كل واحدة أغرب من التي قبلها.",
+    f2_h:"رعب من منظور الشخص الأول",f2_p:"لا سلاح تختبئ خلفه. فقط عيناك وقراراتك والصوت.",
+    f3_h:"صوت كامل",f3_p:"كل جملة مسموعة، والنصوص بالعربية أو الإنجليزية.",
+    f4_h:"مجانية",f4_p:"مصمّمة للهاتف، تُلعب بالوضع الأفقي وبالتحكّم باللمس.",
+    s_eyebrow:"لقطات",s_h:"من داخل المنشأة",
+    door_h:"الباب مفتوح. هل ستعبر؟",door_p:"قريبًا على Google Play لهواتف أندرويد.",
+    ft_studio:"استوديو ألعاب مستقل.",ft_support:"الدعم",ft_legal:"قانوني",ft_privacy:"سياسة الخصوصية",
+    ft_copy:"© 2026 TM Lumora. جميع الحقوق محفوظة."
+  };
+  var LABEL_AR={prev:"اللقطة السابقة",next:"اللقطة التالية"};
+  var EN={},LABEL_EN={};
+  var nodes=document.querySelectorAll("[data-i18n]");
+  nodes.forEach(function(n){EN[n.getAttribute("data-i18n")]=n.innerHTML;});
+  var lnodes=document.querySelectorAll("[data-i18n-label]");
+  lnodes.forEach(function(n){LABEL_EN[n.getAttribute("data-i18n-label")]=n.getAttribute("aria-label");});
+  var btn=document.getElementById("langBtn");
+  function apply(lang){
+    var ar=lang==="ar";
+    document.documentElement.lang=ar?"ar":"en";
+    document.documentElement.dir=ar?"rtl":"ltr";
+    nodes.forEach(function(n){var k=n.getAttribute("data-i18n");n.innerHTML=ar&&AR[k]?AR[k]:EN[k];});
+    lnodes.forEach(function(n){var k=n.getAttribute("data-i18n-label");n.setAttribute("aria-label",ar?LABEL_AR[k]:LABEL_EN[k]);});
+    btn.textContent=ar?"English":"العربية";
+    btn.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");
+    try{localStorage.setItem("tml_lang",lang);}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem("tml_lang");}catch(e){}
+  if(!saved&&(navigator.language||"").toLowerCase().indexOf("ar")===0)saved="ar";
+  if(saved==="ar")apply("ar");
+  btn.addEventListener("click",function(){apply(document.documentElement.lang==="ar"?"en":"ar");});
+
+  // logo glitch, same timing as the game's main menu
+  var logo=document.getElementById("logo"),mask=document.getElementById("logoMask"),word=document.getElementById("logoWord");
+  var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function glitch(){
+    logo.classList.add("glitch");
+    var en=document.documentElement.lang!=="ar";
+    mask.hidden=word.hidden=!en;
+    setTimeout(function(){logo.classList.remove("glitch");mask.hidden=word.hidden=true;},1100);
+    setTimeout(glitch,14000+Math.random()*8000);
+  }
+  if(!calm)setTimeout(glitch,6000);
+
+  // CCTV clock
+  var c=document.getElementById("clock"),t0=Date.now();
+  function pad(x){return(x<10?"0":"")+x;}
+  setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);c.textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s/60)%60)+":"+pad(s%60);},1000);
+
+  // screenshot carousel
+  var track=document.getElementById("track");
+  function go(dir){
+    var items=track.children,w=items[0].getBoundingClientRect().width+16;
+    var rtl=document.documentElement.dir==="rtl";
+    track.scrollBy({left:(rtl?-dir:dir)*w,behavior:"smooth"});
+  }
+  document.getElementById("prev").addEventListener("click",function(){go(-1);});
+  document.getElementById("next").addEventListener("click",function(){go(1);});
+  track.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"){e.preventDefault();go(document.documentElement.dir==="rtl"?-1:1);}
+    if(e.key==="ArrowLeft"){e.preventDefault();go(document.documentElement.dir==="rtl"?1:-1);}
+  });
+})();
+</script>
 </body>
 </html>
