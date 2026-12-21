@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TM Lumora · Independent game studio</title>
-<meta name="description" content="TM Lumora is an independent game studio making games for phones. Home of Don't Trust the Game and Emily's Nightmares.">
+<meta name="description" content="TM Lumora is an independent game studio making games for phones. Home of Don't Trust the Game, Elixiria and Emily's Nightmares.">
 <meta name="theme-color" content="#08080a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TM Lumora">
 <meta property="og:title" content="TM Lumora · Independent game studio">
-<meta property="og:description" content="Games for phones by TM Lumora. Home of Don't Trust the Game.">
+<meta property="og:description" content="Games for phones by TM Lumora. Home of Don't Trust the Game and Elixiria.">
 <meta property="og:url" content="https://tmlumora.github.io/">
 <meta property="og:image" content="https://tmlumora.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -146,8 +146,11 @@ html[lang="ar"] .flag .poster{justify-self:start}
 /* catalogue */
 .games .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,70px)}
 .games .head p{max-width:40ch;color:var(--ash);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+@media (max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+.grid .game .body{flex:1}
+.grid .game .go{margin-top:auto}
 .game{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0;background:var(--night-2);border:1px solid var(--rule);transition:border-color .5s}
 a.game:hover{border-color:rgba(201,165,90,.45)}
 .game .art{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
@@ -259,7 +262,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
     <span class="lumen rv d1" aria-hidden="true"></span>
     <h1 class="rv d1">TM LUMORA</h1>
     <p class="tagline rv d2" data-i18n="hero_h">Games made to be felt, not just played.</p>
-    <p class="sub rv d2" data-i18n="hero_p">TM Lumora makes games for phones: carefully built, fully voiced, and in English and Arabic from day one.</p>
+    <p class="sub rv d2" data-i18n="hero_p">TM Lumora makes games for phones: carefully built, rich in sound, and in English and Arabic from day one.</p>
     <div class="ctas rv d3">
       <a class="btn btn-gold" href="#games"><span data-i18n="hero_cta">See our games</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a class="btn btn-line" href="#contact" data-i18n="hero_cta2">Get in touch</a>
@@ -297,7 +300,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
         <p class="eyebrow rv" data-i18n="g_eyebrow">Our games</p>
         <h2 class="rv d1" data-i18n="g_h">Worlds we are <em>building</em>.</h2>
       </div>
-      <p class="rv d2" data-i18n="g_p">Every TM Lumora game is a complete world, made by hand and voiced in two languages.</p>
+      <p class="rv d2" data-i18n="g_p">Every TM Lumora game is a complete world, made with care and playable in two languages.</p>
     </div>
     <div class="grid">
 
@@ -319,10 +322,28 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
         </div>
       </a>
 
-      <!-- Emily's Nightmares: in development, no page yet (add href + folder when it gets one) -->
-      <div class="game rv d1">
-        <div class="art en-art" role="img" aria-label="A black sun in a starless, cold blue sky">
+      <!-- Elixiria: in closed testing -->
+      <a class="game rv d1" href="elixiria/">
+        <div class="art">
           <span class="num">N° 02</span>
+          <img class="bg" src="assets/elixiria/feature.webp" width="1024" height="500" alt="Elixiria: Noor the owl alchemist pouring a rainbow potion into a row of flasks" loading="lazy" style="object-position:12% 50%">
+        </div>
+        <div class="body">
+          <h3>Elixiria</h3>
+          <p data-i18n="elx_p">A cosy potion-sorting puzzle. Pour glowing potions until every flask holds one color, and rebuild Noor's magic labs across 2,000 levels.</p>
+          <div class="tags">
+            <span class="tag status" data-i18n="elx_status">In closed testing</span>
+            <span class="tag" data-i18n="elx_genre">Puzzle</span>
+            <span class="tag">Android</span>
+          </div>
+          <span class="go"><span data-i18n="go">Visit the game page</span> <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+      <!-- Emily's Nightmares: in development, no page yet (add href + folder when it gets one) -->
+      <div class="game rv d2">
+        <div class="art en-art" role="img" aria-label="A black sun in a starless, cold blue sky">
+          <span class="num">N° 03</span>
           <span class="sun" aria-hidden="true"></span>
           <span class="en-title" aria-hidden="true">EMILY'S<br>NIGHTMARES</span>
         </div>
@@ -363,8 +384,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
       </div>
     </div>
     <div class="pillars">
-      <div class="pillar rv"><span class="n">I</span><h3 data-i18n="p1_h">Made by hand</h3><p data-i18n="p1_p">Story, world and every line of dialogue are written and built inside the studio.</p></div>
-      <div class="pillar rv d1"><span class="n">II</span><h3 data-i18n="p2_h">Fully voiced</h3><p data-i18n="p2_p">Our characters speak. Sound and voice carry the fear as much as the picture does.</p></div>
+      <div class="pillar rv"><span class="n">I</span><h3 data-i18n="p1_h">Made by hand</h3><p data-i18n="p1_p">Every world, level and line of text is designed and built inside the studio.</p></div>
+      <div class="pillar rv d1"><span class="n">II</span><h3 data-i18n="p2_h">Sound that matters</h3><p data-i18n="p2_p">Every sound is made for its game: the fear in a horror story, the calm in a puzzle.</p></div>
       <div class="pillar rv d2"><span class="n">III</span><h3 data-i18n="p3_h">Two languages</h3><p data-i18n="p3_p">English and Arabic from day one, never added as an afterthought.</p></div>
     </div>
     <ul class="facts">
@@ -394,11 +415,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
     <div class="col">
       <h4 data-i18n="ft_games">Games</h4>
       <a href="dont-trust-the-game/">Don't Trust the Game</a>
+      <a href="elixiria/">Elixiria</a>
       <span>Emily's Nightmares</span>
     </div>
     <div class="col">
       <h4 data-i18n="ft_legal">Legal</h4>
       <a href="dont-trust-the-game/privacy/" data-i18n="ft_privacy">Privacy Policy · Don't Trust the Game</a>
+      <a href="elixiria/privacy/" data-i18n="ft_privacy_elx">Privacy Policy · Elixiria</a>
+      <a href="elixiria/terms/" data-i18n="ft_terms_elx">Terms of Service · Elixiria</a>
     </div>
     <div class="legal" data-i18n="ft_copy">© 2026 TM Lumora. All rights reserved.</div>
   </div>
@@ -410,25 +434,26 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:24px
     nav_games:"الألعاب",nav_studio:"الاستوديو",nav_contact:"تواصل",
     hero_eyebrow:"استوديو ألعاب مستقل",
     hero_h:"ألعاب تُصنع لتُعاش، لا لتُلعب فقط.",
-    hero_p:"TM Lumora تصنع ألعابًا للهواتف: مبنية بعناية، مسموعة بالكامل، وبالعربية والإنجليزية من أول يوم.",
+    hero_p:"TM Lumora تصنع ألعابًا للهواتف: مبنية بعناية، غنية بالصوت، وبالعربية والإنجليزية من أول يوم.",
     hero_cta:"شاهد ألعابنا",hero_cta2:"تواصل معنا",
     f_eyebrow:"لعبتنا الأولى",m_status:"الإصدار",m_genre:"النوع",m_lang:"اللغات",
     g_eyebrow:"ألعابنا",g_h:"عوالم <em>نبنيها</em>.",
-    g_p:"كل لعبة من TM Lumora عالم كامل، مصنوع باليد ومسموع بلغتين.",
+    g_p:"كل لعبة من TM Lumora عالم كامل، مصنوع بعناية ويُلعب بلغتين.",
     dttg_p:"لعبة رعب نفسي من منظور الشخص الأول. ثلاثون مرحلة، وصوت هادئ في أذنك، ولا سبب واحد لتصدّقه.",
     dttg_status:"قريبًا على Google Play",dttg_genre:"رعب نفسي",tag_enar:"العربية · الإنجليزية",
     go:"صفحة اللعبة",
+    elx_p:"لعبة ألغاز مريحة لفرز الجرعات. اسكب الجرعات المتوهجة حتى تحمل كل قارورة لونًا واحدًا، وابنِ مختبرات نور السحرية عبر 2000 مرحلة.",elx_status:"في الاختبار المغلق",elx_genre:"ألغاز",
     emily_p:"طفلة تنام في بيتها الدافئ في الضاحية، وتستيقظ في عالم من الكوابيس تحت شمس سوداء. لتعود إلى بيتها، عليها أن تفهم قوانينه وتواجه ما يسكنه.",emily_status:"قيد التطوير",emily_soon:"صفحة اللعبة لاحقًا",
     mf_eyebrow:"ما نؤمن به",mf_q:"اللعبة الحقيقية تبقى معك <em>طويلًا</em> بعد أن تنطفئ الشاشة.",
     st_eyebrow:"الاستوديو",st_h:"استوديو صغير. <em>عناية كبيرة.</em>",
     st_p1:"TM Lumora استوديو مستقل أسّسه Tarek Mahaene. نصنع ألعابنا بأنفسنا، من الفكرة الأولى حتى آخر جملة حوار.",
     st_p2:"كل لعبة تُصنع للهاتف أولًا، وكل لعبة تتكلم العربية والإنجليزية.",
-    p1_h:"صناعة يدوية",p1_p:"القصة والعالم وكل جملة حوار تُكتب وتُبنى داخل الاستوديو.",
-    p2_h:"مسموعة بالكامل",p2_p:"شخصياتنا تتكلم. الصوت يحمل الخوف بقدر ما تحمله الصورة.",
+    p1_h:"صناعة يدوية",p1_p:"كل عالم وكل مرحلة وكل جملة تُصمَّم وتُبنى داخل الاستوديو.",
+    p2_h:"صوت له معنى",p2_p:"كل صوت يُصنع للعبته: الخوف في قصة رعب، والهدوء في لعبة ألغاز.",
     p3_h:"لغتان",p3_p:"العربية والإنجليزية من أول يوم، لا تُضاف لاحقًا.",
     fa_founder:"المؤسّس",fa_platform:"المنصّة",fa_lang:"اللغات",fa_lang_v:"العربية · الإنجليزية",
     c_eyebrow:"تواصل",c_h:"أسئلة، دعم، أو صحافة؟",c_p:"راسلنا. نقرأ كل رسالة.",
-    ft_studio:"استوديو ألعاب مستقل.",ft_games:"الألعاب",ft_legal:"قانوني",ft_privacy:"سياسة الخصوصية · Don't Trust the Game",
+    ft_studio:"استوديو ألعاب مستقل.",ft_games:"الألعاب",ft_legal:"قانوني",ft_privacy:"سياسة الخصوصية · Don't Trust the Game",ft_privacy_elx:"سياسة الخصوصية · Elixiria",ft_terms_elx:"شروط الخدمة · Elixiria",
     ft_copy:"© 2026 TM Lumora. جميع الحقوق محفوظة."
   };
   var EN={},nodes=document.querySelectorAll("[data-i18n]");
