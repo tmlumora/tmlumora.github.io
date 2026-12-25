@@ -7,6 +7,7 @@ TM Lumora official website.
 - `elixiria/privacy/` — Elixiria privacy policy.
 - `elixiria/terms/` — Elixiria terms of service.
 - `assets/elixiria/` — Elixiria images (logo, icon, poster, feature graphic, EN/AR screenshots).
+- `assets/emily/` — Emily's Nightmares images (card with logo, poster).
 - `assets/` — shared images.
 - `app-ads.txt` — AdMob / ad networks file. Must stay at the site root; do not move or delete.
 
