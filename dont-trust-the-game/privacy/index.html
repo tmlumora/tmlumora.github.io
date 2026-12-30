@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Don't Trust the Game · TM Lumora</title>
-<meta name="description" content="Privacy Policy for Don't Trust the Game by TM Lumora.">
-<link rel="canonical" href="https://tmlumora.github.io/dont-trust-the-game/privacy/">
+<meta name="description" content="Privacy Policy for Don't Trust the Game by TM Lumora: what data the game handles, why, who it is shared with, and your choices.">
+<link rel="canonical" href="https://tmlumora.com/dont-trust-the-game/privacy/">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.7 "Inter",system-ui,sans-serif}
 html[lang="ar"] body{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .mark{display:inline-flex;align-items:center;gap:9px;font-weight:600;letter-spacing:.24em;text-decoration:none;color:inherit;direction:ltr;white-space:nowrap}
@@ -26,10 +26,14 @@ main{padding:44px 0 70px}
 h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 6px}
 .meta{color:var(--mute);margin:0 0 30px}
 h2{font-size:1.15rem;margin:34px 0 8px}
-p,li{color:#2b2d32}
+p,li,td,th{color:#2b2d32}
 ul{padding-inline-start:22px}
 a{color:inherit;text-underline-offset:3px}
 .box{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:#ece7dc}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:.9rem}
 [data-lang="ar"]{display:none}
 html[lang="ar"] [data-lang="ar"]{display:block}
@@ -39,7 +43,7 @@ html[lang="ar"] [data-lang="en"]{display:none}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="mark" href="../../"><i aria-hidden="true"></i>TM LUMORA</a>
+  <a class="mark" href="https://tmlumora.com/"><i aria-hidden="true"></i>TM LUMORA</a>
   <button class="lang" id="langBtn" type="button">العربية</button>
 </div></header>
 
@@ -48,116 +52,178 @@ html[lang="ar"] [data-lang="en"]{display:none}
 <!-- ================= ENGLISH ================= -->
 <article data-lang="en">
 <h1>Privacy Policy: Don't Trust the Game</h1>
-<p class="meta">Last updated: December 29, 2026 · Developer: TM Lumora</p>
+<p class="meta">Last updated and effective: December 30, 2026 · Developer: TM Lumora</p>
 
-<p>This policy explains what information is handled when you play <b>Don't Trust the Game</b> (the "Game") on Android, published on Google Play by TM Lumora ("we", "us"). By using the Game you agree to this policy.</p>
+<p>This Privacy Policy explains what information is handled when you play <b>Don't Trust the Game</b> (the "Game") on Android. The Game is developed and published on Google Play by <b>TM Lumora</b> ("we", "us", "our"), an independent game studio based in Dubai, United Arab Emirates. It covers the Game only. By using the Game you agree to this policy.</p>
 
-<div class="box"><b>Summary.</b> We do not ask for an account and we do not collect your name, email, location, contacts or photos. Your progress is saved on your phone and, if you are signed in to Google Play Games, also backed up to your Google Play Games account so you can continue after reinstalling or on a new device. The free version shows ads. Our advertising partners collect device information, including your advertising ID, to show and measure ads. Payments for "Remove Ads" are handled by Google Play.</div>
+<div class="box"><b>Summary.</b> You do not need an account. We do not collect your name, email address, phone number, precise location, contacts, photos, files, microphone or camera. Your progress is saved on your phone and, if you are signed in to Google Play Games, backed up to your own Google Play Games account. The Game shows ads through Google AdMob and its partners, which collect device information (including your advertising ID and an approximate location based on your IP address) to show and measure ads. The optional "Remove Ads" purchase is processed by Google Play. We do not sell your personal information. We do not run any server of our own that receives your data.</div>
 
-<h2>1. Information stored on your device</h2>
+<h2>1. Who is responsible</h2>
+<p>TM Lumora is responsible for the Game and for this policy. Contact: <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> · Website: <a href="https://tmlumora.com/" class="ltr">tmlumora.com</a>.</p>
+
+<h2>2. Data at a glance</h2>
+<div class="tbl"><table>
+<tr><th>Data</th><th>Who handles it</th><th>Why</th><th>Shared with</th></tr>
+<tr><td>Game progress and settings</td><td>Stored on your device</td><td>To let you play and continue</td><td>Not shared</td></tr>
+<tr><td>Cloud save: story progress, and your Google Play Games player ID, gamer name and avatar</td><td>Google Play Games (only if you are signed in)</td><td>App functionality: restore your progress</td><td>Not shared with third parties; stored by Google in your account</td></tr>
+<tr><td>Device or other IDs (advertising ID, app set ID)</td><td>Ad SDKs: Google AdMob and mediation partners</td><td>Advertising, ad measurement and analytics, fraud prevention</td><td>Advertising partners listed in section 5</td></tr>
+<tr><td>Approximate location (country or city level, derived from IP address)</td><td>Ad SDKs</td><td>Advertising, analytics, fraud prevention</td><td>Advertising partners</td></tr>
+<tr><td>App interactions (ad views and taps)</td><td>Ad SDKs</td><td>Advertising, analytics</td><td>Advertising partners</td></tr>
+<tr><td>Crash logs and diagnostics (from the ad SDKs)</td><td>Ad SDKs</td><td>Analytics, security, fraud prevention</td><td>Advertising partners</td></tr>
+<tr><td>Purchase status of "Remove Ads"</td><td>Google Play</td><td>To deliver and restore your purchase</td><td>Google</td></tr>
+</table></div>
+<p>All of this data is sent over encrypted connections (HTTPS/TLS).</p>
+
+<h2>3. Information stored on your device</h2>
 <p>The Game saves your progress and settings (stage reached, language, volume, graphics quality, subtitles and similar options) on your device. We do not receive this data on any server of ours.</p>
-<p><b>Cloud save (Google Play Games):</b> if you are signed in to Google Play Games on your device, the Game signs in automatically (no login screen) and keeps a copy of your story progress (stage reached, last stage played, whether you finished the Game, and the story choices the Game remembers) in your Google Play Games account, using Google Play Games Services Saved Games. This lets you continue after reinstalling the Game, clearing its data or moving to another device. When you sign in, Google shares your Play Games profile (gamer name and avatar) with the Game. The copy is stored and protected by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; we do not receive it on any server of ours. Settings (language, volume, graphics and similar options) are not uploaded. You can play without Google Play Games, and you can delete the saved data and your Play Games profile from the Google Play Games app or your Google Account (<a href="https://myaccount.google.com">myaccount.google.com</a>).</p>
 
-<h2>2. Advertising</h2>
-<p>The Game shows ads: an interstitial ad between some stages, and an optional rewarded ad that you can choose to watch for a hint. Ads are served through <b>Google AdMob</b>, which may use these mediation partners to fill ads:</p>
+<h2>4. Cloud save (Google Play Games)</h2>
+<p>If you are signed in to Google Play Games on your device, the Game signs in automatically (no login screen) and keeps a copy of your story progress (stage reached, last stage played, whether you finished the Game, and the story choices the Game remembers) in your Google Play Games account, using Google Play Games Services "Saved Games". This lets you continue after reinstalling the Game, clearing its data or moving to another device. When you sign in, Google shares your Play Games profile (player ID, gamer name and avatar) with the Game. The copy is stored and protected by Google under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; we do not receive it on any server of ours. Settings are not uploaded. You can play without Google Play Games, and you can delete the saved data and your Play Games profile from the Google Play Games app or your Google Account (<a href="https://myaccount.google.com">myaccount.google.com</a>).</p>
+
+<h2>5. Advertising</h2>
+<p>The free version of the Game shows ads: an interstitial ad between some stages, and an optional rewarded ad that you can choose to watch for a hint. Ads are served through <b>Google AdMob</b>, which may use these mediation partners to fill ads:</p>
 <ul>
-  <li>Google AdMob · <a href="https://policies.google.com/privacy">Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from apps</a></li>
-  <li>Unity Ads · <a href="https://unity.com/legal/privacy-policy">Privacy Policy</a></li>
+  <li>Google AdMob (Google LLC) · <a href="https://policies.google.com/privacy">Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from apps</a></li>
+  <li>Unity Ads (Unity Technologies) · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Privacy Policy</a></li>
   <li>AppLovin · <a href="https://www.applovin.com/privacy/">Privacy Policy</a></li>
   <li>Mintegral · <a href="https://www.mintegral.com/en/privacy">Privacy Policy</a></li>
 </ul>
-<p>These partners may collect and process, under their own policies: your device's advertising ID, IP address, device model and operating system, language and country, app version, ad interactions (for example views and taps), and technical diagnostics such as crash data from their SDKs. They use it to show ads, measure them, prevent fraud and, where you allow it, personalise ads. We do not receive your advertising ID or this data in a way that identifies you.</p>
-<p><b>Your choices:</b> on Android you can reset or delete your advertising ID, or opt out of personalised ads, in your device settings (Settings › Google › Ads, or Settings › Privacy › Ads, depending on the device).</p>
+<p>These partners may collect and process, under their own policies: your device's advertising ID and app set ID, IP address and the approximate location derived from it, device model, operating system, language and country, app version, ad interactions (for example views and taps), and technical diagnostics such as crash data from their SDKs. They use it to show ads, measure them, prevent fraud and, where you allow it, personalise ads. We do not receive your advertising ID or this data in a way that identifies you.</p>
+<p><b>Your choices:</b> on Android you can reset or delete your advertising ID, or opt out of personalised ads, in your device settings (Settings › Google › Ads, or Settings › Privacy › Ads, depending on the device). Buying "Remove Ads" removes the ads between stages.</p>
 
-<h2>3. Consent (EEA, UK and Switzerland)</h2>
-<p>Where the law requires it, the Game shows Google's consent form when it starts, before any ad is loaded, so you can accept or refuse the use of your data for ads. If you refuse, you may still see non-personalised ads. You can play the Game whether or not you consent.</p>
+<h2>6. Consent (EEA, UK and Switzerland) and privacy options</h2>
+<p>Where the law requires it, the Game shows Google's consent form (Google User Messaging Platform) when it starts, before any ad is loaded, so you can accept or refuse the use of your data for ads. If you refuse, you may still see non-personalised ads, which still use some data (for example for frequency capping and fraud prevention). You can play the Game whether or not you consent, and, where this applies to you, you can change your choice at any time with the Privacy options button in the Game's Settings.</p>
 
-<h2>4. In-app purchase</h2>
-<p>The Game offers an optional one-time purchase, <b>"Remove Ads"</b>. Payment is processed entirely by <b>Google Play</b>; we never see your card or payment details. Google Play tells the Game only whether the purchase is valid, so the Game can turn ads off and restore the purchase on your devices. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/">Google Play Terms</a>.</p>
+<h2>7. In-app purchase</h2>
+<p>The Game offers an optional one-time purchase, <b>"Remove Ads"</b>. Payment is processed entirely by <b>Google Play</b>; we never see your card or payment details. Google Play tells the Game only whether the purchase is valid, so the Game can turn ads off and restore the purchase on your devices. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>.</p>
 
-<h2>5. Analytics</h2>
-<p>We do not use our own analytics or tracking tools in the Game. Google Play may provide us with aggregated, anonymous statistics (such as installs and crash rates) under Google's policies.</p>
+<h2>8. Analytics</h2>
+<p>We do not use our own analytics or tracking tools in the Game, and Unity's analytics and diagnostics services are switched off. Google Play provides us with aggregated, anonymous statistics (such as installs, ratings and crash rates) under Google's policies.</p>
 
-<h2>6. Children</h2>
-<p>The Game is a psychological horror game for mature audiences. It is not directed at children under 13 (or the minimum age in your country), and we do not knowingly collect information from children. If you believe a child has provided information through the Game, contact us and we will help remove it.</p>
+<h2>9. Device permissions</h2>
+<p>The Game does not ask for location, contacts, camera, microphone, phone, SMS or file access. It uses only standard permissions needed to work: internet and network state (to load ads and sync the cloud save), the advertising ID permission (for ads), and Google Play billing (for the optional purchase).</p>
 
-<h2>7. Sharing and sale</h2>
-<p>We do not sell or rent your personal information. Information is shared only as described above, with the advertising partners, Google Play and Google Play Games, so the Game can work.</p>
+<h2>10. Legal bases (EEA, UK and similar laws)</h2>
+<ul>
+  <li><b>Consent</b> for personalised advertising, where the law requires it.</li>
+  <li><b>Performance of a contract</b> for providing the Game, the cloud save you choose to use and your purchase.</li>
+  <li><b>Legitimate interests</b> for showing non-personalised ads that fund the free Game, preventing fraud and keeping the Game secure.</li>
+</ul>
 
-<h2>8. Retention and deletion</h2>
-<p>Data saved on your device stays there until you clear the Game's storage or uninstall it, which deletes it. The cloud save copy stays in your Google Play Games account until you delete it there (see section 1). Data held by advertising partners is kept and deleted under their own policies; you can also reset your advertising ID at any time. To ask about your data, contact us at the address below.</p>
+<h2>11. International transfers</h2>
+<p>Google and our advertising partners may process data in countries other than yours, including the United States. They are responsible for protecting it with the safeguards the law requires, such as Standard Contractual Clauses.</p>
 
-<h2>9. Security</h2>
-<p>Your progress is stored on your device and, with cloud save, in your Google Play Games account. Data sent to Google and our partners travels over encrypted connections managed by their SDKs. No method of storage or transfer is 100% secure, but we choose established, widely used providers.</p>
+<h2>12. Children</h2>
+<p>The Game is a psychological horror game for adults. Its target audience on Google Play is players aged 18 and over, and it is not directed at children. We do not knowingly collect information from children. If you believe a child has used the Game and provided information, contact us and we will help remove it.</p>
 
-<h2>10. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR or Californian law), you may have rights to access, correct, delete or object to the use of your data, and to withdraw consent. Because we do not hold data that identifies you, most requests are handled by the advertising partners listed above; we will help you reach them.</p>
+<h2>13. Sharing and sale</h2>
+<p>We do not sell or rent your personal information. Information is shared only as described above, with Google (Google Play, Google Play Games and AdMob) and the advertising partners, so the Game can work and stay free. <b>California residents:</b> letting advertising partners use data for personalised ads may be considered "sharing" under California law; you can opt out at any time by opting out of personalised ads in your device settings or in the Game's Privacy options. We do not use or disclose sensitive personal information.</p>
 
-<h2>11. Changes</h2>
-<p>We may update this policy. Changes are posted on this page with a new "Last updated" date.</p>
+<h2>14. Retention and deletion</h2>
+<p>Data saved on your device stays there until you clear the Game's storage or uninstall it, which deletes it. The cloud save copy stays in your Google Play Games account until you delete it there (see section 4). Data held by advertising partners is kept and deleted under their own policies; you can also reset your advertising ID at any time. Because the Game has no account system, there is no account to delete. To ask about your data, contact us at the address below.</p>
 
-<h2>12. Contact</h2>
-<p>TM Lumora · <a href="mailto:TMLumora.support.app@gmail.com" class="ltr">TMLumora.support.app@gmail.com</a></p>
+<h2>15. Security</h2>
+<p>Your progress is stored on your device and, with cloud save, in your Google Play Games account. Data sent to Google and our partners travels over encrypted connections managed by their SDKs. No method of storage or transfer is 100% secure, but we use established, widely used providers.</p>
+
+<h2>16. Your rights</h2>
+<p>Depending on where you live (for example under the GDPR, the UK GDPR, the UAE data protection law or Californian law), you may have rights to access, correct, delete or object to the use of your data, to restrict or port it, and to withdraw consent at any time. Because we do not hold data that identifies you, most requests are handled by Google and the advertising partners listed above; we will help you reach them. Email us at <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> and we will reply within 30 days. You can also complain to your local data protection authority.</p>
+
+<h2>17. Changes</h2>
+<p>We may update this policy, for example when the Game changes. Changes are posted on this page with a new "Last updated" date, and important changes may also be announced in the Game or on our website.</p>
+
+<h2>18. Contact</h2>
+<p>TM Lumora · Dubai, United Arab Emirates · <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> · <a href="https://tmlumora.com/" class="ltr">tmlumora.com</a></p>
 </article>
 
 <!-- ================= العربية ================= -->
 <article data-lang="ar">
 <h1>سياسة الخصوصية: Don't Trust the Game</h1>
-<p class="meta">آخر تحديث: 29 ديسمبر 2026 · المطوّر: TM Lumora</p>
+<p class="meta">آخر تحديث وتاريخ السريان: 30 ديسمبر 2026 · المطوّر: TM Lumora</p>
 
-<p>توضح هذه السياسة المعلومات التي يجري التعامل معها عند لعبك <b>Don't Trust the Game</b> («اللعبة») على أندرويد، المنشورة على Google Play من قِبل TM Lumora («نحن»). باستخدامك اللعبة فإنك توافق على هذه السياسة.</p>
+<p>توضح سياسة الخصوصية هذه المعلومات التي يجري التعامل معها عند لعبك <b>Don't Trust the Game</b> («اللعبة») على أندرويد. طوّرت اللعبةَ ونشرتها على Google Play <b>TM Lumora</b> («نحن»)، وهي استوديو ألعاب مستقل مقرّه دبي، الإمارات العربية المتحدة. تشمل هذه السياسة اللعبة فقط. باستخدامك اللعبة فإنك توافق على هذه السياسة.</p>
 
-<div class="box"><b>باختصار:</b> لا نطلب إنشاء حساب، ولا نجمع اسمك أو بريدك الإلكتروني أو موقعك أو جهات اتصالك أو صورك. يُحفظ تقدّمك على هاتفك، وإذا كنت مسجّلًا في Google Play Games يُحفظ منه أيضًا نسخة احتياطية في حسابك على Google Play Games لتكمل بعد إعادة التثبيت أو على جهاز جديد. النسخة المجانية تعرض إعلانات، ويجمع شركاؤنا في الإعلانات معلومات عن الجهاز، منها المعرّف الإعلاني، لعرض الإعلانات وقياسها. يتولى Google Play عملية الدفع لميزة «إزالة الإعلانات».</div>
+<div class="box"><b>باختصار:</b> لا تحتاج إلى حساب. لا نجمع اسمك أو بريدك الإلكتروني أو رقم هاتفك أو موقعك الدقيق أو جهات اتصالك أو صورك أو ملفاتك، ولا نستخدم الميكروفون أو الكاميرا. يُحفظ تقدّمك على هاتفك، وإذا كنت مسجّلًا في Google Play Games تُحفظ منه نسخة احتياطية في حسابك على Google Play Games. تعرض اللعبة إعلانات عبر Google AdMob وشركائه، الذين يجمعون معلومات عن الجهاز (منها المعرّف الإعلاني وموقع تقريبي مستنتج من عنوان IP) لعرض الإعلانات وقياسها. يتولى Google Play عملية الدفع لميزة «إزالة الإعلانات» الاختيارية. لا نبيع معلوماتك الشخصية، ولا نملك أي خادم يستقبل بياناتك.</div>
 
-<h2>1. المعلومات المحفوظة على جهازك</h2>
+<h2>1. الجهة المسؤولة</h2>
+<p>TM Lumora مسؤولة عن اللعبة وعن هذه السياسة. للتواصل: <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> · الموقع: <a href="https://tmlumora.com/" class="ltr">tmlumora.com</a>.</p>
+
+<h2>2. البيانات باختصار</h2>
+<div class="tbl"><table>
+<tr><th>البيانات</th><th>من يتعامل معها</th><th>الغرض</th><th>تُشارَك مع</th></tr>
+<tr><td>التقدّم والإعدادات</td><td>تُحفظ على جهازك</td><td>لتلعب وتكمل</td><td>لا تُشارَك</td></tr>
+<tr><td>الحفظ السحابي: تقدّمك في القصة، ومعرّف اللاعب واسمه وصورته الرمزية في Google Play Games</td><td>Google Play Games (فقط إن كنت مسجّلًا)</td><td>وظيفة اللعبة: استعادة تقدّمك</td><td>لا تُشارَك مع أطراف ثالثة؛ تحفظها Google في حسابك</td></tr>
+<tr><td>معرّفات الجهاز (المعرّف الإعلاني ومعرّف مجموعة التطبيقات)</td><td>مكتبات الإعلانات: Google AdMob وشركاء الوساطة</td><td>الإعلانات وقياسها والإحصاءات ومنع الاحتيال</td><td>شركاء الإعلانات المذكورون في القسم 5</td></tr>
+<tr><td>الموقع التقريبي (على مستوى البلد أو المدينة، مستنتج من عنوان IP)</td><td>مكتبات الإعلانات</td><td>الإعلانات والإحصاءات ومنع الاحتيال</td><td>شركاء الإعلانات</td></tr>
+<tr><td>التفاعل مع التطبيق (مشاهدة الإعلانات والنقر عليها)</td><td>مكتبات الإعلانات</td><td>الإعلانات والإحصاءات</td><td>شركاء الإعلانات</td></tr>
+<tr><td>سجلّات الأعطال وبيانات التشخيص (من مكتبات الإعلانات)</td><td>مكتبات الإعلانات</td><td>الإحصاءات والأمان ومنع الاحتيال</td><td>شركاء الإعلانات</td></tr>
+<tr><td>حالة شراء «إزالة الإعلانات»</td><td>Google Play</td><td>تسليم الشراء واستعادته</td><td>Google</td></tr>
+</table></div>
+<p>تُرسَل جميع هذه البيانات عبر اتصالات مشفّرة (HTTPS/TLS).</p>
+
+<h2>3. المعلومات المحفوظة على جهازك</h2>
 <p>تحفظ اللعبة تقدّمك وإعداداتك (المرحلة التي وصلت إليها، واللغة، ومستوى الصوت، وجودة الرسوميات، والترجمة وما شابه) على جهازك، ولا تصلنا هذه البيانات على أي خادم تابع لنا.</p>
-<p><b>الحفظ السحابي (Google Play Games):</b> إذا كنت مسجّلًا في Google Play Games على جهازك، تسجّل اللعبة الدخول تلقائيًا (من دون شاشة تسجيل دخول) وتحتفظ بنسخة من تقدّمك في القصة (المرحلة التي وصلت إليها، وآخر مرحلة لعبتها، وهل أنهيت اللعبة، واختياراتك التي تتذكّرها القصة) في حسابك على Google Play Games، عبر خدمة «الألعاب المحفوظة» من Google Play Games Services. هذا يتيح لك المتابعة بعد إعادة تثبيت اللعبة أو مسح بياناتها أو الانتقال إلى جهاز آخر. عند تسجيل الدخول، تشارك Google ملفك الشخصي في Play Games (اسم اللاعب والصورة الرمزية) مع اللعبة. تحفظ Google هذه النسخة وتحميها وفق <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a>، ولا تصلنا على أي خادم تابع لنا. لا تُرفع الإعدادات (اللغة والصوت والرسوميات وما شابه). يمكنك اللعب من دون Google Play Games، ويمكنك حذف البيانات المحفوظة وملفك الشخصي في Play Games من تطبيق Google Play Games أو من حسابك على Google (<a href="https://myaccount.google.com">myaccount.google.com</a>).</p>
 
-<h2>2. الإعلانات</h2>
-<p>تعرض اللعبة إعلانات: إعلانًا بينيًا بين بعض المراحل، وإعلانًا اختياريًا بمكافأة يمكنك مشاهدته للحصول على تلميح. تُعرض الإعلانات عبر <b>Google AdMob</b>، الذي قد يستعين بالشركاء التاليين لتوفير الإعلانات:</p>
+<h2>4. الحفظ السحابي (Google Play Games)</h2>
+<p>إذا كنت مسجّلًا في Google Play Games على جهازك، تسجّل اللعبة الدخول تلقائيًا (من دون شاشة تسجيل دخول) وتحتفظ بنسخة من تقدّمك في القصة (المرحلة التي وصلت إليها، وآخر مرحلة لعبتها، وهل أنهيت اللعبة، واختياراتك التي تتذكّرها القصة) في حسابك على Google Play Games، عبر خدمة «الألعاب المحفوظة» من Google Play Games Services. هذا يتيح لك المتابعة بعد إعادة تثبيت اللعبة أو مسح بياناتها أو الانتقال إلى جهاز آخر. عند تسجيل الدخول، تشارك Google ملفك في Play Games (معرّف اللاعب، واسم اللاعب، والصورة الرمزية) مع اللعبة. تحفظ Google هذه النسخة وتحميها وفق <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a>، ولا تصلنا على أي خادم تابع لنا. لا تُرفع الإعدادات. يمكنك اللعب من دون Google Play Games، ويمكنك حذف البيانات المحفوظة وملفك في Play Games من تطبيق Google Play Games أو من حسابك على Google (<a href="https://myaccount.google.com">myaccount.google.com</a>).</p>
+
+<h2>5. الإعلانات</h2>
+<p>تعرض النسخة المجانية من اللعبة إعلانات: إعلانًا بينيًا بين بعض المراحل، وإعلانًا اختياريًا بمكافأة يمكنك مشاهدته للحصول على تلميح. تُعرض الإعلانات عبر <b>Google AdMob</b>، الذي قد يستعين بشركاء الوساطة التالين لتوفير الإعلانات:</p>
 <ul>
-  <li>Google AdMob · <a href="https://policies.google.com/privacy">سياسة الخصوصية</a> · <a href="https://policies.google.com/technologies/partner-sites">كيف تستخدم Google بيانات التطبيقات</a></li>
-  <li>Unity Ads · <a href="https://unity.com/legal/privacy-policy">سياسة الخصوصية</a></li>
+  <li>Google AdMob (Google LLC) · <a href="https://policies.google.com/privacy">سياسة الخصوصية</a> · <a href="https://policies.google.com/technologies/partner-sites">كيف تستخدم Google بيانات التطبيقات</a></li>
+  <li>Unity Ads (Unity Technologies) · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">سياسة الخصوصية</a></li>
   <li>AppLovin · <a href="https://www.applovin.com/privacy/">سياسة الخصوصية</a></li>
   <li>Mintegral · <a href="https://www.mintegral.com/en/privacy">سياسة الخصوصية</a></li>
 </ul>
-<p>قد يجمع هؤلاء الشركاء ويعالجون، وفق سياساتهم الخاصة: المعرّف الإعلاني لجهازك، وعنوان IP، وطراز الجهاز ونظام التشغيل، واللغة والبلد، وإصدار اللعبة، وتفاعلك مع الإعلانات (مثل المشاهدة والنقر)، وبيانات تقنية مثل تقارير الأعطال من مكتباتهم البرمجية. ويستخدمونها لعرض الإعلانات وقياسها ومنع الاحتيال، ولتخصيص الإعلانات إذا سمحت بذلك. لا نتلقى معرّفك الإعلاني أو هذه البيانات بشكل يحدد هويتك.</p>
-<p><b>خياراتك:</b> يمكنك على أندرويد إعادة تعيين المعرّف الإعلاني أو حذفه، أو إيقاف الإعلانات المخصّصة، من إعدادات الجهاز (الإعدادات › Google › الإعلانات، أو الإعدادات › الخصوصية › الإعلانات، بحسب الجهاز).</p>
+<p>قد يجمع هؤلاء الشركاء ويعالجون، وفق سياساتهم الخاصة: المعرّف الإعلاني لجهازك ومعرّف مجموعة التطبيقات، وعنوان IP والموقع التقريبي المستنتج منه، وطراز الجهاز ونظام التشغيل، واللغة والبلد، وإصدار اللعبة، وتفاعلك مع الإعلانات (مثل المشاهدة والنقر)، وبيانات تقنية مثل تقارير الأعطال من مكتباتهم البرمجية. ويستخدمونها لعرض الإعلانات وقياسها ومنع الاحتيال، ولتخصيص الإعلانات إذا سمحت بذلك. لا نتلقى معرّفك الإعلاني أو هذه البيانات بشكل يحدد هويتك.</p>
+<p><b>خياراتك:</b> يمكنك على أندرويد إعادة تعيين المعرّف الإعلاني أو حذفه، أو إيقاف الإعلانات المخصّصة، من إعدادات الجهاز (الإعدادات › Google › الإعلانات، أو الإعدادات › الخصوصية › الإعلانات، بحسب الجهاز). وشراء «إزالة الإعلانات» يزيل الإعلانات بين المراحل.</p>
 
-<h2>3. الموافقة (المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا)</h2>
-<p>حيث يفرض القانون ذلك، تعرض اللعبة عند تشغيلها نموذج الموافقة من Google قبل تحميل أي إعلان، لتقبل أو ترفض استخدام بياناتك للإعلانات. إذا رفضت، قد تظهر لك إعلانات غير مخصّصة. يمكنك اللعب سواء وافقت أم لا.</p>
+<h2>6. الموافقة (المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا) وخيارات الخصوصية</h2>
+<p>حيث يفرض القانون ذلك، تعرض اللعبة عند تشغيلها نموذج الموافقة من Google (Google User Messaging Platform) قبل تحميل أي إعلان، لتقبل أو ترفض استخدام بياناتك للإعلانات. إذا رفضت، قد تظهر لك إعلانات غير مخصّصة، وهي تستخدم أيضًا بعض البيانات (مثل الحدّ من تكرار الإعلان ومنع الاحتيال). يمكنك اللعب سواء وافقت أم لا، وحيث ينطبق ذلك عليك، يمكنك تغيير اختيارك في أي وقت من زر «خيارات الخصوصية» في إعدادات اللعبة.</p>
 
-<h2>4. الشراء داخل اللعبة</h2>
-<p>تقدّم اللعبة شراءً اختياريًا لمرة واحدة هو <b>«إزالة الإعلانات»</b>. يتولى <b>Google Play</b> عملية الدفع بالكامل، ولا نطّلع أبدًا على بيانات بطاقتك أو الدفع. يُبلغ Google Play اللعبةَ فقط بصلاحية الشراء، لتوقف الإعلانات وتستعيد الشراء على أجهزتك. راجع <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a> و<a href="https://play.google.com/about/play-terms/">شروط Google Play</a>.</p>
+<h2>7. الشراء داخل اللعبة</h2>
+<p>تقدّم اللعبة شراءً اختياريًا لمرة واحدة هو <b>«إزالة الإعلانات»</b>. يتولى <b>Google Play</b> عملية الدفع بالكامل، ولا نطّلع أبدًا على بيانات بطاقتك أو الدفع. يُبلغ Google Play اللعبةَ فقط بصلاحية الشراء، لتوقف الإعلانات وتستعيد الشراء على أجهزتك. راجع <a href="https://policies.google.com/privacy">سياسة خصوصية Google</a> و<a href="https://play.google.com/about/play-terms/">بنود خدمة Google Play</a>.</p>
 
-<h2>5. الإحصاءات</h2>
-<p>لا نستخدم أدوات إحصاء أو تتبّع خاصة بنا داخل اللعبة. قد يزوّدنا Google Play بإحصاءات مجمّعة ومجهولة الهوية (مثل عدد التثبيتات ومعدل الأعطال) وفق سياسات Google.</p>
+<h2>8. الإحصاءات</h2>
+<p>لا نستخدم أدوات إحصاء أو تتبّع خاصة بنا داخل اللعبة، وخدمات الإحصاء والتشخيص من Unity متوقفة. يزوّدنا Google Play بإحصاءات مجمّعة ومجهولة الهوية (مثل عدد التثبيتات والتقييمات ومعدل الأعطال) وفق سياسات Google.</p>
 
-<h2>6. الأطفال</h2>
-<p>اللعبة لعبة رعب نفسي موجّهة لجمهور ناضج، وليست موجّهة للأطفال دون 13 عامًا (أو الحد الأدنى للسن في بلدك)، ولا نجمع عن علم أي معلومات من الأطفال. إذا اعتقدت أن طفلًا قدّم معلومات عبر اللعبة، تواصل معنا وسنساعد في حذفها.</p>
+<h2>9. أذونات الجهاز</h2>
+<p>لا تطلب اللعبة الوصول إلى الموقع أو جهات الاتصال أو الكاميرا أو الميكروفون أو الهاتف أو الرسائل أو الملفات. تستخدم فقط الأذونات العادية اللازمة لعملها: الإنترنت وحالة الشبكة (لتحميل الإعلانات ومزامنة الحفظ السحابي)، وإذن المعرّف الإعلاني (للإعلانات)، وفوترة Google Play (للشراء الاختياري).</p>
 
-<h2>7. المشاركة والبيع</h2>
-<p>لا نبيع معلوماتك الشخصية ولا نؤجّرها. تُشارَك المعلومات فقط كما هو موضّح أعلاه، مع شركاء الإعلانات وGoogle Play وGoogle Play Games، لكي تعمل اللعبة.</p>
+<h2>10. الأسس القانونية (في أوروبا والمملكة المتحدة والقوانين المشابهة)</h2>
+<ul>
+  <li><b>الموافقة</b> للإعلانات المخصّصة، حيث يفرض القانون ذلك.</li>
+  <li><b>تنفيذ العقد</b> لتقديم اللعبة، والحفظ السحابي الذي تختار استخدامه، وعملية الشراء.</li>
+  <li><b>المصلحة المشروعة</b> لعرض إعلانات غير مخصّصة تموّل اللعبة المجانية، ومنع الاحتيال، والحفاظ على أمان اللعبة.</li>
+</ul>
 
-<h2>8. مدة الاحتفاظ والحذف</h2>
-<p>تبقى البيانات المحفوظة على جهازك حتى تمسح بيانات اللعبة أو تحذفها، فتُحذف. وتبقى نسخة الحفظ السحابي في حسابك على Google Play Games حتى تحذفها منه (راجع القسم 1). أما البيانات لدى شركاء الإعلانات فتُحفظ وتُحذف وفق سياساتهم، ويمكنك أيضًا إعادة تعيين معرّفك الإعلاني في أي وقت. للاستفسار عن بياناتك، راسلنا على العنوان أدناه.</p>
+<h2>11. نقل البيانات دوليًا</h2>
+<p>قد تعالج Google وشركاء الإعلانات البيانات في بلدان غير بلدك، منها الولايات المتحدة، وهم مسؤولون عن حمايتها بالضمانات التي يفرضها القانون، مثل البنود التعاقدية القياسية.</p>
 
-<h2>9. الأمان</h2>
-<p>يُحفظ تقدّمك على جهازك، ومع الحفظ السحابي في حسابك على Google Play Games أيضًا. وتنتقل البيانات المرسلة إلى Google وشركائنا عبر اتصالات مشفّرة تديرها مكتباتهم البرمجية. لا توجد وسيلة حفظ أو نقل آمنة بنسبة 100%، لكننا نختار مزوّدين معروفين وواسعي الاستخدام.</p>
+<h2>12. الأطفال</h2>
+<p>اللعبة لعبة رعب نفسي للبالغين. جمهورها المستهدف على Google Play هو اللاعبون بعمر 18 عامًا فأكثر، وليست موجّهة للأطفال. لا نجمع عن علم أي معلومات من الأطفال. إذا اعتقدت أن طفلًا استخدم اللعبة وقدّم معلومات، تواصل معنا وسنساعد في حذفها.</p>
 
-<h2>10. حقوقك</h2>
-<p>بحسب مكان إقامتك (مثلًا وفق اللائحة الأوروبية GDPR أو قوانين كاليفورنيا)، قد يحق لك الوصول إلى بياناتك أو تصحيحها أو حذفها أو الاعتراض على استخدامها، وسحب موافقتك. ولأننا لا نحتفظ ببيانات تحدد هويتك، يتولى شركاء الإعلانات المذكورون معظم هذه الطلبات، وسنساعدك في التواصل معهم.</p>
+<h2>13. المشاركة والبيع</h2>
+<p>لا نبيع معلوماتك الشخصية ولا نؤجّرها. تُشارَك المعلومات فقط كما هو موضّح أعلاه، مع Google (Google Play وGoogle Play Games وAdMob) وشركاء الإعلانات، لكي تعمل اللعبة وتبقى مجانية. <b>لسكان كاليفورنيا:</b> قد يُعدّ السماح لشركاء الإعلانات باستخدام البيانات للإعلانات المخصّصة «مشاركة» وفق قانون كاليفورنيا، ويمكنك إيقاف ذلك في أي وقت بإيقاف الإعلانات المخصّصة من إعدادات جهازك أو من خيارات الخصوصية في اللعبة. لا نستخدم المعلومات الشخصية الحساسة ولا نفصح عنها.</p>
 
-<h2>11. التعديلات</h2>
-<p>قد نحدّث هذه السياسة، وتُنشر التعديلات في هذه الصفحة مع تاريخ «آخر تحديث» جديد.</p>
+<h2>14. مدة الاحتفاظ والحذف</h2>
+<p>تبقى البيانات المحفوظة على جهازك حتى تمسح بيانات اللعبة أو تحذفها، فتُحذف. وتبقى نسخة الحفظ السحابي في حسابك على Google Play Games حتى تحذفها منه (راجع القسم 4). أما البيانات لدى شركاء الإعلانات فتُحفظ وتُحذف وفق سياساتهم، ويمكنك أيضًا إعادة تعيين معرّفك الإعلاني في أي وقت. لا يوجد نظام حسابات في اللعبة، لذا لا يوجد حساب لحذفه. للاستفسار عن بياناتك، راسلنا على العنوان أدناه.</p>
 
-<h2>12. التواصل</h2>
-<p>TM Lumora · <a href="mailto:TMLumora.support.app@gmail.com" class="ltr">TMLumora.support.app@gmail.com</a></p>
+<h2>15. الأمان</h2>
+<p>يُحفظ تقدّمك على جهازك، ومع الحفظ السحابي في حسابك على Google Play Games أيضًا. وتنتقل البيانات المرسلة إلى Google وشركائنا عبر اتصالات مشفّرة تديرها مكتباتهم البرمجية. لا توجد وسيلة حفظ أو نقل آمنة بنسبة 100%، لكننا نستخدم مزوّدين معروفين وواسعي الاستخدام.</p>
+
+<h2>16. حقوقك</h2>
+<p>بحسب مكان إقامتك (مثلًا وفق اللائحة الأوروبية GDPR أو اللائحة البريطانية أو قانون حماية البيانات في الإمارات أو قوانين كاليفورنيا)، قد يحق لك الوصول إلى بياناتك أو تصحيحها أو حذفها أو الاعتراض على استخدامها أو تقييدها أو نقلها، وسحب موافقتك في أي وقت. ولأننا لا نحتفظ ببيانات تحدد هويتك، تتولى Google وشركاء الإعلانات المذكورون معظم هذه الطلبات، وسنساعدك في التواصل معهم. راسلنا على <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> وسنرد خلال 30 يومًا. ويمكنك أيضًا تقديم شكوى إلى هيئة حماية البيانات في بلدك.</p>
+
+<h2>17. التعديلات</h2>
+<p>قد نحدّث هذه السياسة، مثلًا عند تغيّر اللعبة. تُنشر التعديلات في هذه الصفحة مع تاريخ «آخر تحديث» جديد، وقد نعلن التعديلات المهمة أيضًا داخل اللعبة أو على موقعنا.</p>
+
+<h2>18. التواصل</h2>
+<p>TM Lumora · دبي، الإمارات العربية المتحدة · <a href="mailto:support@tmlumora.com" class="ltr">support@tmlumora.com</a> · <a href="https://tmlumora.com/" class="ltr">tmlumora.com</a></p>
 </article>
 
 </main>
 
-<footer><div class="wrap">© 2026 TM Lumora · <a href="../">Don't Trust the Game</a></div></footer>
+<footer><div class="wrap">© 2026 TM Lumora · <a href="../">Don't Trust the Game</a> · <a href="https://tmlumora.com/">tmlumora.com</a></div></footer>
 
 <script>
 (function(){
