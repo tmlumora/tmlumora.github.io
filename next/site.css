@@ -66,7 +66,7 @@ footer a{display:block;text-decoration:none;color:var(--bone);padding:5px 0}foot
 footer .lg2{margin-bottom:16px;display:flex}
 footer .mail{direction:ltr;overflow-wrap:anywhere;margin-top:14px;color:var(--hi);font-size:.86rem}
 html[lang=ar] footer .mail{text-align:right}
-.big{margin-top:60px;font:600 clamp(2.4rem,10.5vw,10rem)/.85 var(--mark);letter-spacing:.06em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(201,165,90,.22);direction:ltr;white-space:nowrap;overflow:hidden}
+.big{margin-top:60px;font:600 clamp(2.2rem,8.5vw,8rem)/.95 var(--mark);letter-spacing:.08em;text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#f8f2e5 0%,#d9c79f 55%,#9d8659 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sp{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 14px;margin-top:46px;text-align:center}
 .sp span{font:500 .64rem/1 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
 html[lang=ar] .sp span{font-family:var(--ar);letter-spacing:0;font-size:.85rem}
@@ -78,13 +78,14 @@ footer .bt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
 #intro{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:opacity .9s,visibility .9s}
 #intro.out{opacity:0;visibility:hidden}
 #intro .in{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vw,24px)}
-#intro svg{width:clamp(150px,28vmin,280px);height:auto;overflow:visible;animation:glow3 1.6s 2s ease-out both}
+#intro svg{width:clamp(150px,28vmin,280px);height:auto}
+.fire svg{overflow:visible;animation:glow3 1.6s 2s ease-out both}
 #intro .w{font:600 clamp(.9rem,1.8vw,1.3rem)/1 var(--mark);letter-spacing:.42em;padding-inline-start:.42em;direction:ltr;white-space:nowrap;opacity:0;animation:word 1.2s 2.2s cubic-bezier(.2,.7,.2,1) both}
-#intro .p{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:draw var(--t) var(--d) cubic-bezier(.5,0,.2,1) both,cool 1.6s var(--d) ease-out both}
-#intro .s{opacity:0;stroke:#fffbe8;stroke-width:2.6;stroke-dasharray:.07 2;stroke-dashoffset:.07;animation:spark var(--t) var(--d) cubic-bezier(.5,0,.2,1) both}
-#intro .eye{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s 2s both}
-#intro .halo{opacity:0;animation:haloIn 1.6s 2s ease-out both}
-#intro .em{opacity:0;transform-box:fill-box;animation:ember 2.6s var(--d) ease-out infinite}
+.fire .p{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:draw var(--t) var(--d) cubic-bezier(.5,0,.2,1) both,cool 1.6s var(--d) ease-out both}
+.fire .s{opacity:0;stroke:#fffbe8;stroke-width:2.6;stroke-dasharray:.07 2;stroke-dashoffset:.07;animation:spark var(--t) var(--d) cubic-bezier(.5,0,.2,1) both}
+.fire .eye{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .5s 2s both}
+.fire .halo{opacity:0;animation:haloIn 1.6s 2s ease-out both}
+.fire .em{opacity:0;transform-box:fill-box;animation:ember 2.6s var(--d) ease-out infinite}
 @keyframes draw{0%{opacity:0;stroke-dashoffset:1}2%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
 @keyframes cool{0%{stroke:#fffaf0}45%{stroke:#ffd98a}100%{stroke:#e0bb6c}}
 @keyframes spark{0%{opacity:0;stroke-dashoffset:.07}2%{opacity:1}92%{opacity:1}100%{opacity:0;stroke-dashoffset:-.93}}
@@ -95,4 +96,4 @@ footer .bt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
 @keyframes word{from{opacity:0;letter-spacing:1.1em;filter:blur(6px)}to{opacity:1;letter-spacing:.42em;filter:blur(0)}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#intro{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#intro{display:none}.fire .p,.fire .eye{opacity:1;stroke-dashoffset:0}}
