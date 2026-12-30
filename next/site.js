@@ -56,7 +56,8 @@ if(sf){
   const svg=()=>sf.querySelector("svg");
   const replay=()=>{const s=svg();const c=s.cloneNode(true);s.replaceWith(c)};
   sf.style.visibility="hidden";
-  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sf.style.visibility="";replay();so.disconnect()}}),{threshold:.4});so.observe(sf);
+  /* every time the phoenix comes back into view it is drawn again from the start; when it leaves, it is hidden */
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sf.style.visibility="";replay()}else{sf.style.visibility="hidden"}}),{threshold:.35});so.observe(sf);
   sf.addEventListener("click",replay);
 }
 const reel=[...document.querySelectorAll("#reel .f")];
